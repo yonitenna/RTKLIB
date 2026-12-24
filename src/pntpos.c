@@ -87,7 +87,10 @@ static double gettgd(int sat, const nav_t *nav, int type)
     }
     else {
         for (i=0;i<nav->n;i++) {
-            if (nav->eph[i].sat==sat) break;
+            if (nav->eph[i].sat!=sat) continue;
+            /* only the Galileo I/NAV has BGD_E1E5b */
+            if (sys==SYS_GAL&&type==1&&!(nav->eph[i].code&(1<<9))) continue;
+            break;
         }
         return (i>=nav->n)?0.0:nav->eph[i].tgd[type]*CLIGHT;
     }
