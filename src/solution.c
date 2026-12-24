@@ -426,6 +426,12 @@ static char *decode_soltime(char *buff, const solopt_t *opt, gtime_t *time)
         }
         if (n>=2&&0.0<=v[0]&&v[0]<=3000.0&&0.0<=v[1]&&v[1]<604800.0) {
             *time=gpst2time((int)v[0],v[1]);
+            if (opt->times==TIMES_UTC) {
+                *time=utc2gpst(*time);
+            }
+            else if (opt->times==TIMES_JST) {
+                *time=utc2gpst(timeadd(*time,-9*3600.0));
+            }
             return p;
         }
     }
@@ -471,7 +477,7 @@ static int decode_solxyz(char *buff, const solopt_t *opt, sol_t *sol)
         P[0]=SQR(val[i]); i++; /* sdx */
         P[4]=SQR(val[i]); i++; /* sdy */
         P[8]=SQR(val[i]); i++; /* sdz */
-        if (i+3<n) {
+        if (i+3<=n) {
             P[1]=P[3]=SQR(val[i]); i++; /* sdxy */
             P[5]=P[7]=SQR(val[i]); i++; /* sdyz */
             P[2]=P[6]=SQR(val[i]); i++; /* sdzx */
@@ -514,7 +520,7 @@ static int decode_solllh(char *buff, const solopt_t *opt, sol_t *sol)
         Q[4]=SQR(val[i]); i++; /* sdn */
         Q[0]=SQR(val[i]); i++; /* sde */
         Q[8]=SQR(val[i]); i++; /* sdu */
-        if (i+3<n) {
+        if (i+3<=n) {
             Q[1]=Q[3]=SQR(val[i]); i++; /* sdne */
             Q[2]=Q[6]=SQR(val[i]); i++; /* sdeu */
             Q[5]=Q[7]=SQR(val[i]); i++; /* sdun */

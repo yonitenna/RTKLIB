@@ -9,12 +9,15 @@ CC = gcc
 BIN    = t_matrix t_time t_coord t_rinex t_lambda t_atmos t_misc t_preceph t_gloeph \
 t_geoid t_ppp t_ionex t_tle
 
+BIN   += t_solution
+
 all        : $(BIN)
 t_matrix   : t_matrix.o rtkcmn.o trace.o preceph.o
 t_time     : t_time.o rtkcmn.o trace.o preceph.o
 t_coord    : t_coord.o rtkcmn.o trace.o geoid.o preceph.o
 t_rinex    : t_rinex.o rtkcmn.o trace.o rinex.o preceph.o
 t_lambda   : t_lambda.o rtkcmn.o trace.o lambda.o preceph.o
+t_solution : t_solution.o rtkcmn.o trace.o solution.o geoid.o preceph.o
 t_atmos    : t_atmos.o rtkcmn.o trace.o preceph.o
 t_misc     : t_misc.o rtkcmn.o trace.o preceph.o
 t_preceph  : t_preceph.o rtkcmn.o trace.o preceph.o rinex.o ephemeris.o sbas.o
@@ -35,6 +38,8 @@ rtkpos.o   : $(SRC)/rtklib.h $(SRC)/rtkpos.c
 	$(CC) -c $(CFLAGS) $(SRC)/rtkpos.c
 lambda.o   : $(SRC)/rtklib.h $(SRC)/lambda.c
 	$(CC) -c $(CFLAGS) $(SRC)/lambda.c
+solution.o : $(SRC)/rtklib.h $(SRC)/solution.c
+	$(CC) -c $(CFLAGS) $(SRC)/solution.c
 geoid.o    : $(SRC)/rtklib.h $(SRC)/geoid.c
 	$(CC) -c $(CFLAGS) $(SRC)/geoid.c
 ephemeris.o: $(SRC)/rtklib.h $(SRC)/ephemeris.c
@@ -59,6 +64,8 @@ tides.o   : $(SRC)/rtklib.h $(SRC)/tides.c
 utest : utest1 utest2 utest3 utest4 utest5 utest6 utest7 utest8
 utest : utest9 utest10 utest11 utest12 utest14
 
+utest : utest15
+
 utest1 :
 	./t_matrix  > utest1.out
 utest2 :
@@ -73,6 +80,8 @@ utest6 :
 	./t_atmos   > utest6.out
 utest7 :
 	./t_misc    > utest7.out
+utest15 :
+	./t_solution > utest15.out
 utest8 :
 	./t_preceph > utest8.out
 utest9 :

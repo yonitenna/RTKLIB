@@ -42,6 +42,9 @@ target_link_libraries(t_lambda m ${BASE_LIBRARIES})
 add_executable(t_atmos t_atmos.c ${RTKLBI_DIR}/rtkcmn.c ${RTKLBI_DIR}/trace.c ${RTKLBI_DIR}/preceph.c)
 target_link_libraries(t_atmos m ${BASE_LIBRARIES})
 
+add_executable(t_solution t_solution.c ${RTKLBI_DIR}/rtkcmn.c ${RTKLBI_DIR}/trace.c ${RTKLBI_DIR}/solution.c ${RTKLBI_DIR}/geoid.c ${RTKLBI_DIR}/preceph.c)
+target_link_libraries(t_solution m ${BASE_LIBRARIES})
+
 add_executable(t_misc t_misc.c ${RTKLBI_DIR}/rtkcmn.c ${RTKLBI_DIR}/trace.c ${RTKLBI_DIR}/preceph.c)
 target_link_libraries(t_misc m ${BASE_LIBRARIES})
 
@@ -70,6 +73,7 @@ add_test(NAME coord_test COMMAND t_coord WORKING_DIRECTORY ${CMAKE_CURRENT_SOURC
 add_test(NAME rinex_test COMMAND t_rinex WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME lambda_test COMMAND t_lambda WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME atmos_test COMMAND t_atmos WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+add_test(NAME solution_test COMMAND t_solution WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME misc_test COMMAND t_misc WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME preceph_test COMMAND t_preceph WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME gloeph_test COMMAND t_gloeph WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})

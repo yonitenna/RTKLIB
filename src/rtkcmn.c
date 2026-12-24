@@ -2110,7 +2110,7 @@ extern void deg2dms(double deg, double *dms, int ndec)
 *-----------------------------------------------------------------------------*/
 extern double dms2deg(const double *dms)
 {
-    double sign=dms[0]<0.0?-1.0:1.0;
+    double sign=signbit(dms[0])?-1.0:1.0; /* -0 deg is negative */
     return sign*(fabs(dms[0])+dms[1]/60.0+dms[2]/3600.0);
 }
 /* transform ecef to geodetic position -----------------------------------------
